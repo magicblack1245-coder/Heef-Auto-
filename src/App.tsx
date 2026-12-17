@@ -92,6 +92,24 @@ function App() {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const elements = document.querySelectorAll('.page-main section:not(.hero):not(.page-hero), .site-footer');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    elements.forEach((element) => {
+      element.classList.add('reveal');
+      observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, [page]);
+
   const navigate = (nextPage: Page) => {
     const path = nextPage === 'home' ? '/' : `/${nextPage}`;
     window.history.pushState({}, '', path);
@@ -152,14 +170,14 @@ function Button({ children, onClick, secondary = false }: { children: React.Reac
 
 function Home({ navigate }: { navigate: (page: Page) => void }) {
   return <>
-    <section className="hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(8,9,10,.88) 0%, rgba(8,9,10,.5) 44%, rgba(8,9,10,.3) 100%), url(${photos.hero})` }}>
+    <section className="hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(8,9,10,.65) 0%, rgba(8,9,10,.12) 60%, rgba(8,9,10,.34) 100%), url(${photos.hero})` }}>
       <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
       <div className="hero-content"><span className="eyebrow"><i /> Vancouver · Burnaby · British Columbia</span><h1>Shine beyond<br /><em>the drive.</em></h1><p>Premium vehicle care for the moments between the miles. Thoughtful service, a considered finish, and a fresh feeling every time.</p><div className="hero-actions"><Button onClick={() => navigate('contact')}>Book your service</Button><button className="text-link" onClick={() => navigate('services')}>Explore services <ArrowDown size={16} /></button></div><a className="hero-phone" href="tel:+17788475752"><span><Phone size={16} /></span> +1 778 847 5752</a></div>
       <div className="hero-meta"><span>HEEF AUTO SPA</span><span>EST. 2024</span><span>01 — 06</span></div>
       <button className="hero-scroll" onClick={() => document.getElementById('services-preview')?.scrollIntoView({ behavior: 'smooth' })} aria-label="Scroll to services"><ArrowDown size={18} /></button>
     </section>
     <section className="intro-strip"><div><span className="eyebrow"><i /> The HEEF standard</span><h2>Care that makes<br /><em>every arrival count.</em></h2></div><p>Heef Auto Spa is a Vancouver and Burnaby automotive care studio for clean lines, clear details, and vehicles that feel ready for whatever comes next.</p><div className="intro-stamp"><Sparkles size={19} /><span>More than clean.<br /><strong>Considered.</strong></span></div></section>
-    <section className="services-preview content-section" id="services-preview"><SectionIntro eyebrow="What we do" title="A better kind of vehicle care." description="From the first rinse to the final finish, our services are shaped around the way you want your vehicle to look and feel." /><div className="service-grid">{serviceItems.map((service) => <ServiceCard key={service.title} service={service} onClick={() => navigate('services')} />)}</div><div className="center-action"><Button secondary onClick={() => navigate('services')}>View all services</Button></div></section>
+    <FeaturedServices navigate={navigate} />
     <section className="feature-section"><div className="feature-image" style={{ backgroundImage: `url(${photos.interior})` }}><span>02 / Inside the experience</span></div><div className="feature-copy"><span className="eyebrow"><i /> Detail, in every sense</span><h2>The small things make the biggest impression.</h2><p>We believe vehicle care is about more than a clean exterior. It is the calm of a clear interior, the confidence of a cared-for finish, and the feeling of stepping into a vehicle that is ready for the road.</p><ul className="check-list"><li><Check size={15} /> Attention to detail</li><li><Check size={15} /> Professional automotive care</li><li><Check size={15} /> A focus on vehicle appearance</li></ul><Button onClick={() => navigate('about')}>Our approach</Button></div></section>
     <section className="statement-section"><span className="eyebrow"><i /> Why Heef</span><h2>Made for the way<br /><em>you move.</em></h2><div className="statement-numbers"><div><strong>01</strong><span>Personal care</span></div><div><strong>02</strong><span>Local service</span></div><div><strong>03</strong><span>Clear communication</span></div></div></section>
     <BeforeAfter />
@@ -168,9 +186,21 @@ function Home({ navigate }: { navigate: (page: Page) => void }) {
   </>;
 }
 
-function ServiceCard({ service, onClick }: { service: typeof serviceItems[number]; onClick: () => void }) {
-  const Icon = service.icon;
-  return <article className="service-card"><div className="service-card-image"><img src={service.image} alt={`${service.title} at Heef Auto Spa`} loading="lazy" /><div className="service-icon"><Icon size={20} /></div></div><div className="service-card-body"><span className="card-eyebrow">{service.eyebrow}</span><h3>{service.title}</h3><p>{service.description}</p><button className="card-link" onClick={onClick}>Learn more <ArrowUpRight size={15} /></button></div></article>;
+function FeaturedServices({ navigate }: { navigate: (page: Page) => void }) {
+  const [selected, setSelected] = useState(0);
+  const service = serviceItems[selected];
+  const changeService = (direction: number) => setSelected((selected + direction + serviceItems.length) % serviceItems.length);
+  return <section className="services-preview content-section" id="services-preview">
+    <div className="featured-heading"><SectionIntro eyebrow="What we do" title="A better kind of vehicle care." description="From the first rinse to the final finish, our services are shaped around the way you want your vehicle to look and feel." /><Button onClick={() => navigate('services')}>View all services</Button></div>
+    <div className="service-tabs" aria-label="Featured services">{serviceItems.map((item, index) => <button key={item.title} className={selected === index ? 'selected' : ''} onClick={() => setSelected(index)} aria-pressed={selected === index}>{item.title}</button>)}</div>
+    <div className="featured-service" key={service.title}>
+      <div className="featured-image" style={{ backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.35)), url(${service.image})` }} />
+      <div className="featured-watermark">HEEF</div>
+      <button className="featured-arrow previous" onClick={() => changeService(-1)} aria-label="Previous service"><ChevronLeft size={18} /></button>
+      <button className="featured-arrow next" onClick={() => changeService(1)} aria-label="Next service"><ChevronRight size={18} /></button>
+      <div className="featured-caption"><div><span className="card-eyebrow">{service.eyebrow}</span><h3>{service.title}</h3></div><p>{service.description}</p><button className="featured-link" onClick={() => navigate('services')}>Discover the service <ArrowUpRight size={16} /></button></div>
+    </div>
+  </section>;
 }
 
 function BeforeAfter() {
