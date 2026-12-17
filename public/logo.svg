@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
   <title id="title">Heef Auto Spa</title>
   <desc id="desc">Heef Auto Spa branded automotive logo</desc>
-  <rect width="900" height="520" fill="#191919"/>
   <circle cx="450" cy="205" r="162" fill="none" stroke="#f5f7f8" stroke-width="5"/>
   <circle cx="450" cy="205" r="174" fill="none" stroke="#e72d36" stroke-width="7"/>
   <path d="M284 176c-43 24-70 62-74 107 36-7 69-29 92-66M616 176c43 24 70 62 74 107-36-7-69-29-92-66" fill="none" stroke="#18c9ee" stroke-width="14" stroke-linecap="round"/>

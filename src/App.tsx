@@ -78,7 +78,7 @@ function App() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), 1200);
+    const timer = window.setTimeout(() => setIsLoading(false), 1800);
     const onPopState = () => setPage(getPage());
     const onScroll = () => setShowTop(window.scrollY > 500);
     window.addEventListener('popstate', onPopState);
@@ -138,7 +138,14 @@ function App() {
 }
 
 function PageLoader() {
-  return <div className="loader" aria-label="Loading Heef Auto Spa"><img src="/logo.svg" alt="Heef Auto Spa" /><div className="loader-line"><span /></div></div>;
+  return <div className="loader" role="status" aria-label="Loading Heef Auto Spa">
+    <div className="loader-content">
+      <div className="loader-mark"><img src="/logo.svg" alt="Heef Auto Spa" /></div>
+      <div className="loader-status"><span>HEEF AUTO SPA</span><span>PREPARING YOUR DRIVE</span></div>
+      <div className="loader-line"><span /></div>
+    </div>
+    <span className="loader-location">VANCOUVER · BC</span>
+  </div>;
 }
 
 function Header({ page, navigate, menuOpen, setMenuOpen }: { page: Page; navigate: (page: Page) => void; menuOpen: boolean; setMenuOpen: (open: boolean) => void }) {
