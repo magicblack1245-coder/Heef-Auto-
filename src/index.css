@@ -202,3 +202,26 @@ h1 em, h2 em { color: #a8a8a8; }
   .feature-section { margin: 0 24px; border-radius: 20px; }.feature-image { min-height: 340px; }.feature-copy { padding: 45px 28px; }.statement-section { padding: 90px 24px; }.dark-cta, .gallery-note, .split-banner { margin-left: 24px; margin-right: 24px; border-radius: 20px; }.page-hero { min-height: 620px; padding: 130px 24px 75px; }.page-hero h1 { font-size: clamp(46px, 12vw, 70px); }.page-hero-index { bottom: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+:root { --red: #e72d36; --blue: #18c9ee; }
+.eyebrow, .card-eyebrow { color: var(--red); }
+.hero .eyebrow, .page-hero .eyebrow, .dark-cta .eyebrow, .gallery-note .eyebrow { color: var(--blue); }
+.main-nav .nav-book { border-color: var(--blue); }
+.main-nav .nav-book:hover { background: var(--blue); border-color: var(--blue); color: #111; }
+.main-nav button.active { color: var(--blue); }
+.button { background: var(--red); }
+.button:hover { background: #c9212a; }
+.button-secondary { background: transparent; color: var(--ink); border-color: #bfc2c1; }
+.button-secondary:hover { background: var(--ink); color: #fff; }
+.hero .button, .dark-cta .button, .gallery-note .button { background: var(--red); color: #fff; }
+.hero .button:hover, .dark-cta .button:hover, .gallery-note .button:hover { background: #c9212a; }
+.hero-scroll { background: var(--red); color: #fff; }
+.service-tabs button.selected { border-color: var(--red); color: var(--red); }
+.featured-link:hover, .footer-contact > a:hover { color: var(--blue); }
+.service-icon { background: var(--red); }
+.approach-icon, .approach-card > span, .location-pin, .contact-links a > span { color: var(--red); }
+.location-pin, .contact-links a > span { background: #fbe9ea; }
+.benefit-row svg, .address-link, .social-row a:hover { color: var(--red); }
+.gallery-overlay small, .lightbox-caption span, .footer-facebook { color: var(--blue); }
+.footer-column > span, .footer-contact > span { color: var(--red); }
+.check-list svg { color: var(--blue); }
