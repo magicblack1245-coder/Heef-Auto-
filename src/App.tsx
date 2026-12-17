@@ -170,7 +170,7 @@ function Button({ children, onClick, secondary = false }: { children: React.Reac
 
 function Home({ navigate }: { navigate: (page: Page) => void }) {
   return <>
-    <section className="hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(8,9,10,.65) 0%, rgba(8,9,10,.12) 60%, rgba(8,9,10,.34) 100%), url(${photos.hero})` }}>
+    <section className="hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(8,9,10,.65) 0%, rgba(8,9,10,.12) 60%, rgba(8,9,10,.34) 100%), url(https://cdn.builder.io/api/v1/image/assets%2F310454300a8b4346a8cf99b686eb1233%2F72347fbc8f0e49fe8d0aaf26f4c0772e?format=webp&width=800&height=1200)` }}>
       <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
       <div className="hero-content"><span className="eyebrow"><i /> Vancouver · Burnaby · British Columbia</span><h1>Shine beyond<br /><em>the drive.</em></h1><p>Premium vehicle care for the moments between the miles. Thoughtful service, a considered finish, and a fresh feeling every time.</p><div className="hero-actions"><Button onClick={() => navigate('contact')}>Book your service</Button><button className="text-link" onClick={() => navigate('services')}>Explore services <ArrowDown size={16} /></button></div><a className="hero-phone" href="tel:+17788475752"><span><Phone size={16} /></span> +1 778 847 5752</a></div>
       <div className="hero-meta"><span>HEEF AUTO SPA</span><span>EST. 2024</span><span>01 — 06</span></div>
